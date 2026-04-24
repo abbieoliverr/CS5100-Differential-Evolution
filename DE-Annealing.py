@@ -38,9 +38,9 @@ def test_DE_Annealing():
         bounds_for_annealing = [(lower, upper)] * D
 
         # to store the nfe values for each iteration
-        denfes = []
-        anmnfes = []
-        asanfes = []
+        DE_nfes = []
+        ANM_nfes = []
+        ASA_nfes = []
         for i in range(30):
             # run the test
             DE_result, DE_score, DE_nfe = algorithms.diffEvolution(function_name, lower, upper, NP, D, F, CR, 1000, "rand", 1, "bin", VTR)
@@ -49,30 +49,30 @@ def test_DE_Annealing():
 
             # if the score is less than the target value, add it to the list
             if DE_score <= VTR:
-                denfes.append(DE_nfe)
+                DE_nfes.append(DE_nfe)
             if ANM_score <= VTR:
-                anmnfes.append(ANM_nfe)
+                ANM_nfes.append(ANM_nfe)
             if ASA_score <= VTR:
-                asanfes.append(ASA_nfe)
+                ASA_nfes.append(ASA_nfe)
 
         # if it never gets to a score lower than the target value, use "-" as a placeholder
-        if denfes:
-            avg_de = int(sum(denfes) / len(denfes))
+        if DE_nfes:
+            DE_avg = int(sum(DE_nfes) / len(DE_nfes))
         else:
-            avg_de = "-"
+            DE_avg = "-"
 
-        if anmnfes:
-            avg_anm = int(sum(anmnfes) / len(anmnfes))
+        if ANM_nfes:
+            ANM_avg = int(sum(ANM_nfes) / len(ANM_nfes))
         else:
-            avg_anm = "-"
+            ANM_avg = "-"
 
-        if asanfes:
-            avg_asa = int(sum(asanfes) / len(asanfes))
+        if ASA_nfes:
+            ASA_avg = int(sum(ASA_nfes) / len(ASA_nfes))
         else:
-            avg_asa = "-"
+            ASA_avg = "-"
 
         # add the results to the table
-        table.add_row([label, T, NV, avg_anm, TRS, TAS, avg_asa, NP, F, CR, avg_de])
+        table.add_row([label, T, NV, ANM_avg, TRS, TAS, ASA_avg, NP, F, CR, DE_avg])
     # print the table
     print(table)
 
